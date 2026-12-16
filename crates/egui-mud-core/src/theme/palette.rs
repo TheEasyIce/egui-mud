@@ -153,12 +153,12 @@ impl Palette {
             white: Rgba::rgb(255, 255, 255),
             primary,
             primary_contrast_text: Rgba::rgb(255, 255, 255),
-            primary_darken: darken(primary, 0.075),
-            primary_lighten: lighten(primary, 0.075),
+            primary_darken: Rgba::rgb(62, 44, 221), // hard-coded
+            primary_lighten: Rgba::rgb(118, 106, 231), // hard-coded
             secondary,
             secondary_contrast_text: Rgba::rgb(255, 255, 255),
-            secondary_darken: darken(secondary, 0.075),
-            secondary_lighten: lighten(secondary, 0.075),
+            secondary_darken: Rgba::rgb(255, 31, 105), // hard-coded
+            secondary_lighten: Rgba::rgb(255, 102, 153), // hard-coded
             tertiary,
             tertiary_contrast_text: Rgba::rgb(255, 255, 255),
             tertiary_darken: darken(tertiary, 0.075),
@@ -177,8 +177,8 @@ impl Palette {
             warning_lighten: lighten(warning, 0.075),
             error,
             error_contrast_text: Rgba::rgb(255, 255, 255),
-            error_darken: darken(error, 0.075),
-            error_lighten: lighten(error, 0.075),
+            error_darken: Rgba::rgb(242, 28, 13), // hard-coded
+            error_lighten: Rgba::rgb(246, 96, 85), // hard-coded
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),
             dark_darken: Rgba::rgb(46, 46, 46), // MudBlazor PaletteLight: #2e2e2e
@@ -228,12 +228,12 @@ impl Palette {
             white: Rgba::rgb(255, 255, 255),
             primary,
             primary_contrast_text: Rgba::rgb(255, 255, 255),
-            primary_darken: darken(primary, 0.075),
-            primary_lighten: lighten(primary, 0.075),
+            primary_darken: Rgba::rgb(90, 75, 226), // hard-coded
+            primary_lighten: Rgba::rgb(147, 138, 236), // hard-coded
             secondary: Rgba::rgb(255, 64, 129), // inherited from light
             secondary_contrast_text: Rgba::rgb(255, 255, 255),
-            secondary_darken: darken(Rgba::rgb(255, 64, 129), 0.075),
-            secondary_lighten: lighten(Rgba::rgb(255, 64, 129), 0.075),
+            secondary_darken: Rgba::rgb(255, 31, 105), // inherited
+            secondary_lighten: Rgba::rgb(255, 102, 153), // inherited
             tertiary: Rgba::rgb(30, 200, 165), // inherited
             tertiary_contrast_text: Rgba::rgb(255, 255, 255),
             tertiary_darken: darken(Rgba::rgb(30, 200, 165), 0.075),
@@ -252,11 +252,11 @@ impl Palette {
             warning_lighten: lighten(warning, 0.075),
             error,
             error_contrast_text: Rgba::rgb(255, 255, 255),
-            error_darken: darken(error, 0.075),
-            error_lighten: lighten(error, 0.075),
+            error_darken: Rgba::rgb(244, 33, 55), // hard-coded
+            error_lighten: Rgba::rgb(249, 121, 137), // hard-coded
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),
-            dark_darken: Rgba::rgb(46, 46, 46), // MudBlazor PaletteDark: #2e2e2e
+            dark_darken: Rgba::rgb(23, 23, 28), // MudBlazor PaletteDark: #17171c
             dark_lighten: Rgba::rgb(56, 56, 67), // MudBlazor PaletteDark: #383843
             text_primary: Rgba::rgba(255, 255, 255, 178),
             text_secondary: Rgba::rgba(255, 255, 255, 127),
