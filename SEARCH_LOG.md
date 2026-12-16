@@ -21,3 +21,8 @@
 | 2026-12-16 | P1 | MudBlazor ColorRgbDarken/Lighten algorithm | https://github.com/MudBlazor/MudBlazor/blob/7557b5b7/src/MudBlazor/Utilities/MudColor.cs | ColorDarken(0.075); HSL rounds H=0, S/L=2 decimals; Math.Round banker's | — |
 | 2026-12-16 | P1 | MudBlazor expected palette CSS lines | https://github.com/MudBlazor/MudBlazor/blob/5b83c97b/src/MudBlazor.UnitTests/Components/ThemeProviderTests.cs | full expected light-theme CSS array (oracle) | — |
 | 2026-12-16 | P0-3b | egui 0.37 CentralPanel::show_inside deprecated | https://docs.rs/egui/0.37.0/egui/containers/panel/struct.CentralPanel.html | renamed to `show`; 0.37 keeps deprecated alias | update blueprint §6.4 to `.show(ui, ..)` |
+| 2026-12-16 | P1-2 | MudBlazor Variant enum fields | https://docs.dndocs.com/MudBlazor/8.10.0/MudBlazor/Variant.html | Text=0, Filled=1, Outlined=2 | — |
+| 2026-12-16 | P1-2 | MudBlazor Severity enum fields | https://docs.dndocs.com/MudBlazor/7.8.0/MudBlazor/Severity.html | Normal=0, Info=1, Success=2, Warning=3, Error=4 | — |
+| 2026-12-16 | P1-2 | MudBlazor Size enum fields | https://docs.dndocs.com/MudBlazor/8.13.0/MudBlazor/Size.html | Small=0, Medium=1, Large=2 | — |
+| 2026-12-16 | P1-2 | MudBlazor Typo enum fields | https://mudblazor.com/api/Typo | body1,body2,button,caption,h1-h6,inherit,overline,subtitle1,subtitle2 | — |
+| 2026-12-16 | P1-2 | MudBlazor Color component variants | https://skillsmp.com/... (search snippet) | Default,Primary,Secondary,Tertiary,Success,Warning,Error,Info,Surface,Inherit | verify exact source file in P1-3 if needed |

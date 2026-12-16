@@ -38,3 +38,9 @@ P0 — Pre-flight and workspace skeleton. P0-1 ✅, P0-2 ✅, P0-3a in progress.
 
 ### Open questions
 - If `palette_fixture.py` reports a derivation mismatch, fix the HSL rounding before writing `palette.rs`.
+
+## P1-2 update
+
+### Done
+- P1-1: golden fixture `tests/fixtures/mudblazor-css-vars.json` generated and verified.
+- P1-2: `egui-mud-core/src/enums/` with Color, Variant, Size, Severity, Typo; pure-Rust unit tests pass; zero egui dependency.
