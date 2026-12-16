@@ -17,3 +17,7 @@
 | 2026-12-16 | P0-3b | eframe 0.37 Cargo.toml egui dependency | https://github.com/tangency-labs/pcbcraft/blob/main/vendor/eframe/Cargo.toml | eframe 0.37.0 depends on egui 0.37.0 | — |
 | 2026-12-16 | P0-3b | eframe re-export egui crate Rust | https://crates.io/crates/eframe | eframe re-exports egui; `eframe::egui` available | — |
 | 2026-12-16 | P0-3b | Rust E0433 unlinked crate egui | https://doc.rust-lang.org/error_codes/E0433.html | crate not declared in Cargo.toml gives E0433 | — |
+| 2026-12-16 | P1 | MudBlazor PaletteLight/PaletteDark source | https://github.com/MudBlazor/MudBlazor/blob/5b83c97b/src/MudBlazor/Themes/Models/Palette.cs | Palette.cs @ 5b83c97b (2026-11-02); PaletteDark.cs @ 44356bb6 (2026-12-14) | — |
+| 2026-12-16 | P1 | MudBlazor ColorRgbDarken/Lighten algorithm | https://github.com/MudBlazor/MudBlazor/blob/7557b5b7/src/MudBlazor/Utilities/MudColor.cs | ColorDarken(0.075); HSL rounds H=0, S/L=2 decimals; Math.Round banker's | — |
+| 2026-12-16 | P1 | MudBlazor expected palette CSS lines | https://github.com/MudBlazor/MudBlazor/blob/5b83c97b/src/MudBlazor.UnitTests/Components/ThemeProviderTests.cs | full expected light-theme CSS array (oracle) | — |
+| 2026-12-16 | P0-3b | egui 0.37 CentralPanel::show_inside deprecated | https://docs.rs/egui/0.37.0/egui/containers/panel/struct.CentralPanel.html | renamed to `show`; 0.37 keeps deprecated alias | update blueprint §6.4 to `.show(ui, ..)` |

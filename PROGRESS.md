@@ -25,3 +25,16 @@ P0 — Pre-flight and workspace skeleton. P0-1 ✅, P0-2 ✅, P0-3a in progress.
 - P0-3a (this step): repo hygiene + CI diagnosis + name confirmation.
 - P0-3b: scratch eframe hello-world.
 - P1: enums + palette + golden test.
+
+## P1-1 update
+
+### Done
+- P0-1..P0-3b: workspace, CI, eframe 0.37 hello-world verified (`App::ui`, `run_native` -> `eframe::Result`, `eframe::egui` re-export).
+- P1-1: golden fixture `tests/fixtures/mudblazor-css-vars.json` generated from MudBlazor's own test expectations (light) and pinned sources (dark).
+
+### Decisions
+- Palette golden source pinned: Palette.cs @ 5b83c97b (light), PaletteDark.cs @ 44356bb6 (dark), MudColor.cs @ 7557b5b7.
+- Use `CentralPanel::default().show(ui, ..)` in 0.37; `show_inside` is deprecated.
+
+### Open questions
+- If `palette_fixture.py` reports a derivation mismatch, fix the HSL rounding before writing `palette.rs`.
