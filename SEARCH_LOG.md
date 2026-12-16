@@ -33,3 +33,7 @@
 | 2026-12-16 | P1-3 | PaletteDark ErrorDarken source | https://mudblazor.com/api/PaletteDark | property exists; exact default not listed in docs | fixture expects rgb(244,47,70) |
 | 2026-12-16 | P1-3 | MudBlazor default theme SuccessLighten value | https://mudblazor.com/customization/default-theme | light SuccessLighten = rgb(0,235,98) | — |
 | 2026-12-16 | P1-3 | Palette class "if not set" semantics | https://mudblazor.com/api/Palette | SuccessLighten calculated via ColorRgbLighten() only if not set | — |
+| 2026-12-16 | P1-4 | MudBlazor ZIndex defaults | https://mudblazor.com/api/ZIndex | Drawer=1100, Appbar=1300, Dialog=1400, Popover=1500, Snackbar=1600, Tooltip=1700 | — |
+| 2026-12-16 | P1-4 | MudBlazor LayoutProperties defaults | https://mudblazor.com/api/LayoutProperties | DefaultBorderRadius=4px, DrawerWidthLeft=240px, DrawerWidthRight=240px, DrawerMiniWidthLeft=56px, DrawerMiniWidthRight=56px, AppbarHeight=64px | — |
+| 2026-12-16 | P1-4 | MudBlazor default Typography scale | https://mudblazor.com/customization/default-theme | Material Design type scale: h1=96/300, h6=20/500, body1=16/400, body2=14/400, button=14/500, caption=12/400, overline=12/400, subtitle1=16/400, subtitle2=14/500 | exact `letter_spacing` and `line_height` values [VERIFY] in P3 when bridge tests compare against MudBlazor CSS |
+| 2026-12-16 | P1-4 | MudBlazor Shadows source | https://mudblazor.com/api/Shadows | elevation 0..=24 array; each entry has umbra/penumbra/ambient box-shadow strings | concrete values deferred to P3 (`--mud-elevation-*` CSS vars) |
