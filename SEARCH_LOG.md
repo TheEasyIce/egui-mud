@@ -9,3 +9,5 @@
 | 2026-12-16 | P0 | `cargo search egui-mud` | (local command not yet run) | no exact match found by web search | run `cargo search egui-mud` |
 | 2026-12-16 | P0 | MudBlazor PaletteLight/PaletteDark location | https://mudblazor.com/theming | sources in `src/MudBlazor/Themes/` | exact commit for P1 |
 | 2026-12-16 | P0 | `cargo search egui-mud` | (local command) | PENDING — output not visible in P0-1 paste | confirm no exact match before reserving |
+| 2026-12-16 | P0 | gh auth login device flow headless | https://github.com/openabdev/openab/blob/9d0317bd0803947e75bc41edcb9adf9921f7ec20/docs/gh-auth-device-flow.md | `--web` prints one-time code + URL, polls until authorized | — |
+| 2026-12-16 | P0 | gh repo create push existing local repo | https://docs.github.com/en/enterprise-cloud@latest/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github | `--source=. --public --remote=origin --push` | — |
