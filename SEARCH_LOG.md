@@ -31,3 +31,5 @@
 | 2026-12-16 | P1-3 | MudBlazor MudColor.Algorithms.cs tint/shade step | https://github.com/MudBlazor/MudBlazor/blob/7557b5b7/src/MudBlazor/Utilities/MudColor.Algorithms.cs | GenerateTintShadePalette uses tintStep=0.075, shadeStep=0.075 | — |
 | 2026-12-16 | P1-3 | MudBlazor default theme InfoDarken value | https://mudblazor.com/customization/default-theme#mudtheme#1 | light InfoDarken = rgb(12,128,223) | — |
 | 2026-12-16 | P1-3 | PaletteDark ErrorDarken source | https://mudblazor.com/api/PaletteDark | property exists; exact default not listed in docs | fixture expects rgb(244,47,70) |
+| 2026-12-16 | P1-3 | MudBlazor default theme SuccessLighten value | https://mudblazor.com/customization/default-theme | light SuccessLighten = rgb(0,235,98) | — |
+| 2026-12-16 | P1-3 | Palette class "if not set" semantics | https://mudblazor.com/api/Palette | SuccessLighten calculated via ColorRgbLighten() only if not set | — |

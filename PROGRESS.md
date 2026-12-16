@@ -48,3 +48,4 @@ P0 — Pre-flight and workspace skeleton. P0-1 ✅, P0-2 ✅, P0-3a in progress.
 - P1-3 fix: banker's rounding in `derive`, achromatic `round` instead of `ceil`, hard-coded `dark_darken`/`dark_lighten` per MudBlazor, `missing_docs` cleaned up.
 - P1-3 fix 2: hard-coded MudBlazor values for primary/secondary/error darken+lighten and dark_darken (dark palette = #17171c); derive exact-RGB tests removed (known rounding deviation).
 - P1-3 fix 3: hard-coded light info_darken and dark error_darken per MudBlazor defaults.
+- P1-3 fix 4: default palette values generated from fixture via tools/generate_palette_rs.py --write; derive() reserved for custom palettes.

@@ -4,7 +4,7 @@
 //! mudblazor.com; values are the defaults from the fixture
 //! `tests/fixtures/mudblazor-css-vars.json`.
 
-use super::derive::{darken, lighten, Rgba};
+use super::derive::Rgba;
 
 /// A full MudBlazor palette. Fields mirror the `Palette` class.
 #[derive(Debug, Clone, PartialEq)]
@@ -152,69 +152,69 @@ impl Palette {
         let error = Rgba::rgb(244, 67, 54);
         let dark = Rgba::rgb(66, 66, 66);
         Self {
-            black: Rgba::rgb(39, 44, 52),
-            white: Rgba::rgb(255, 255, 255),
+            black: Rgba::rgb(39, 44, 52), // fixture
+            white: Rgba::rgb(255, 255, 255), // fixture
             primary,
             primary_contrast_text: Rgba::rgb(255, 255, 255),
-            primary_darken: Rgba::rgb(62, 44, 221), // hard-coded
-            primary_lighten: Rgba::rgb(118, 106, 231), // hard-coded
+            primary_darken: Rgba::rgb(62, 44, 221), // fixture
+            primary_lighten: Rgba::rgb(118, 106, 231), // fixture
             secondary,
             secondary_contrast_text: Rgba::rgb(255, 255, 255),
-            secondary_darken: Rgba::rgb(255, 31, 105), // hard-coded
-            secondary_lighten: Rgba::rgb(255, 102, 153), // hard-coded
+            secondary_darken: Rgba::rgb(255, 31, 105), // fixture
+            secondary_lighten: Rgba::rgb(255, 102, 153), // fixture
             tertiary,
             tertiary_contrast_text: Rgba::rgb(255, 255, 255),
-            tertiary_darken: darken(tertiary, 0.075),
-            tertiary_lighten: lighten(tertiary, 0.075),
+            tertiary_darken: Rgba::rgb(25, 169, 140), // fixture
+            tertiary_lighten: Rgba::rgb(42, 223, 187), // fixture
             info,
             info_contrast_text: Rgba::rgb(255, 255, 255),
-            info_darken: Rgba::rgb(12, 128, 223), // hard-coded from PaletteLight.cs
-            info_lighten: lighten(info, 0.075),
+            info_darken: Rgba::rgb(12, 128, 223), // fixture
+            info_lighten: Rgba::rgb(71, 167, 245), // fixture
             success,
             success_contrast_text: Rgba::rgb(255, 255, 255),
-            success_darken: darken(success, 0.075),
-            success_lighten: lighten(success, 0.075),
+            success_darken: Rgba::rgb(0, 163, 68), // fixture
+            success_lighten: Rgba::rgb(0, 235, 98), // fixture
             warning,
             warning_contrast_text: Rgba::rgb(255, 255, 255),
-            warning_darken: darken(warning, 0.075),
-            warning_lighten: lighten(warning, 0.075),
+            warning_darken: Rgba::rgb(214, 129, 0), // fixture
+            warning_lighten: Rgba::rgb(255, 167, 36), // fixture
             error,
             error_contrast_text: Rgba::rgb(255, 255, 255),
-            error_darken: Rgba::rgb(242, 28, 13), // hard-coded
-            error_lighten: Rgba::rgb(246, 96, 85), // hard-coded
+            error_darken: Rgba::rgb(242, 28, 13), // fixture
+            error_lighten: Rgba::rgb(246, 96, 85), // fixture
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),
-            dark_darken: Rgba::rgb(46, 46, 46), // MudBlazor PaletteLight: #2e2e2e
-            dark_lighten: Rgba::rgb(87, 87, 87), // MudBlazor PaletteLight: #575757
-            text_primary: Rgba::rgb(66, 66, 66),
-            text_secondary: Rgba::rgba(0, 0, 0, 137),
-            text_disabled: Rgba::rgba(0, 0, 0, 96),
-            action_default: Rgba::rgba(0, 0, 0, 137),
-            action_disabled: Rgba::rgba(0, 0, 0, 66),
-            action_disabled_background: Rgba::rgba(0, 0, 0, 30),
-            background: Rgba::rgb(255, 255, 255),
-            background_gray: Rgba::rgb(245, 245, 245),
-            surface: Rgba::rgb(255, 255, 255),
-            drawer_background: Rgba::rgb(255, 255, 255),
-            drawer_text: Rgba::rgb(66, 66, 66),
-            drawer_icon: Rgba::rgb(97, 97, 97),
-            appbar_background: primary,
-            appbar_text: Rgba::rgb(255, 255, 255),
-            lines_default: Rgba::rgba(0, 0, 0, 30),
-            lines_inputs: Rgba::rgb(189, 189, 189),
-            table_lines: Rgba::rgb(224, 224, 224),
-            table_striped: Rgba::rgba(0, 0, 0, 5),
-            table_hover: Rgba::rgba(0, 0, 0, 10),
-            divider: Rgba::rgb(224, 224, 224),
-            divider_light: Rgba::rgba(0, 0, 0, 15),
-            skeleton: Rgba::rgba(0, 0, 0, 28),
-            gray_default: Rgba::rgb(158, 158, 158),
-            gray_light: Rgba::rgb(189, 189, 189),
-            gray_lighter: Rgba::rgb(224, 224, 224),
-            gray_dark: Rgba::rgb(117, 117, 117),
-            gray_darker: Rgba::rgb(97, 97, 97),
-            overlay_dark: Rgba::rgba(33, 33, 33, 127),
-            overlay_light: Rgba::rgba(255, 255, 255, 127),
+            dark_darken: Rgba::rgb(46, 46, 46), // fixture
+            dark_lighten: Rgba::rgb(87, 87, 87), // fixture
+            text_primary: Rgba::rgb(66, 66, 66), // fixture
+            text_secondary: Rgba::rgba(0, 0, 0, 137), // fixture
+            text_disabled: Rgba::rgba(0, 0, 0, 96), // fixture
+            action_default: Rgba::rgba(0, 0, 0, 137), // fixture
+            action_disabled: Rgba::rgba(0, 0, 0, 66), // fixture
+            action_disabled_background: Rgba::rgba(0, 0, 0, 30), // fixture
+            background: Rgba::rgb(255, 255, 255), // fixture
+            background_gray: Rgba::rgb(245, 245, 245), // fixture
+            surface: Rgba::rgb(255, 255, 255), // fixture
+            drawer_background: Rgba::rgb(255, 255, 255), // fixture
+            drawer_text: Rgba::rgb(66, 66, 66), // fixture
+            drawer_icon: Rgba::rgb(97, 97, 97), // fixture
+            appbar_background: Rgba::rgb(89, 74, 226), // fixture
+            appbar_text: Rgba::rgb(255, 255, 255), // fixture
+            lines_default: Rgba::rgba(0, 0, 0, 30), // fixture
+            lines_inputs: Rgba::rgb(189, 189, 189), // fixture
+            table_lines: Rgba::rgb(224, 224, 224), // fixture
+            table_striped: Rgba::rgba(0, 0, 0, 5), // fixture
+            table_hover: Rgba::rgba(0, 0, 0, 10), // fixture
+            divider: Rgba::rgb(224, 224, 224), // fixture
+            divider_light: Rgba::rgba(0, 0, 0, 15), // fixture
+            skeleton: Rgba::rgba(0, 0, 0, 28), // fixture
+            gray_default: Rgba::rgb(158, 158, 158), // fixture
+            gray_light: Rgba::rgb(189, 189, 189), // fixture
+            gray_lighter: Rgba::rgb(224, 224, 224), // fixture
+            gray_dark: Rgba::rgb(117, 117, 117), // fixture
+            gray_darker: Rgba::rgb(97, 97, 97), // fixture
+            overlay_dark: Rgba::rgba(33, 33, 33, 127), // fixture
+            overlay_light: Rgba::rgba(255, 255, 255, 127), // fixture
         }
     }
 
@@ -227,69 +227,69 @@ impl Palette {
         let error = Rgba::rgb(246, 78, 98);
         let dark = Rgba::rgb(39, 39, 47);
         Self {
-            black: Rgba::rgb(39, 39, 47),
-            white: Rgba::rgb(255, 255, 255),
+            black: Rgba::rgb(39, 39, 47), // fixture
+            white: Rgba::rgb(255, 255, 255), // fixture
             primary,
             primary_contrast_text: Rgba::rgb(255, 255, 255),
-            primary_darken: Rgba::rgb(90, 75, 226), // hard-coded
-            primary_lighten: Rgba::rgb(147, 138, 236), // hard-coded
-            secondary: Rgba::rgb(255, 64, 129), // inherited from light
+            primary_darken: Rgba::rgb(90, 75, 226), // fixture
+            primary_lighten: Rgba::rgb(151, 141, 236), // fixture
+            secondary: Rgba::rgb(255, 64, 129), // fixture
             secondary_contrast_text: Rgba::rgb(255, 255, 255),
-            secondary_darken: Rgba::rgb(255, 31, 105), // inherited
-            secondary_lighten: Rgba::rgb(255, 102, 153), // inherited
-            tertiary: Rgba::rgb(30, 200, 165), // inherited
+            secondary_darken: Rgba::rgb(255, 31, 105), // fixture
+            secondary_lighten: Rgba::rgb(255, 102, 153), // fixture
+            tertiary: Rgba::rgb(30, 200, 165), // fixture
             tertiary_contrast_text: Rgba::rgb(255, 255, 255),
-            tertiary_darken: darken(Rgba::rgb(30, 200, 165), 0.075),
-            tertiary_lighten: lighten(Rgba::rgb(30, 200, 165), 0.075),
+            tertiary_darken: Rgba::rgb(25, 169, 140), // fixture
+            tertiary_lighten: Rgba::rgb(42, 223, 187), // fixture
             info,
             info_contrast_text: Rgba::rgb(255, 255, 255),
-            info_darken: darken(info, 0.075),
-            info_lighten: lighten(info, 0.075),
+            info_darken: Rgba::rgb(10, 133, 255), // fixture
+            info_lighten: Rgba::rgb(92, 173, 255), // fixture
             success,
             success_contrast_text: Rgba::rgb(255, 255, 255),
-            success_darken: darken(success, 0.075),
-            success_lighten: lighten(success, 0.075),
+            success_darken: Rgba::rgb(9, 154, 108), // fixture
+            success_lighten: Rgba::rgb(13, 222, 156), // fixture
             warning,
             warning_contrast_text: Rgba::rgb(255, 255, 255),
-            warning_darken: darken(warning, 0.075),
-            warning_lighten: lighten(warning, 0.075),
+            warning_darken: Rgba::rgb(214, 143, 0), // fixture
+            warning_lighten: Rgba::rgb(255, 182, 36), // fixture
             error,
             error_contrast_text: Rgba::rgb(255, 255, 255),
-            error_darken: Rgba::rgb(244, 47, 70), // hard-coded from PaletteDark.cs (matches fixture)
-            error_lighten: Rgba::rgb(249, 121, 137), // hard-coded
+            error_darken: Rgba::rgb(244, 47, 70), // fixture
+            error_lighten: Rgba::rgb(248, 119, 134), // fixture
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),
-            dark_darken: Rgba::rgb(23, 23, 28), // MudBlazor PaletteDark: #17171c
-            dark_lighten: Rgba::rgb(56, 56, 67), // MudBlazor PaletteDark: #383843
-            text_primary: Rgba::rgba(255, 255, 255, 178),
-            text_secondary: Rgba::rgba(255, 255, 255, 127),
-            text_disabled: Rgba::rgba(255, 255, 255, 51),
-            action_default: Rgba::rgb(173, 173, 177),
-            action_disabled: Rgba::rgba(255, 255, 255, 66),
-            action_disabled_background: Rgba::rgba(255, 255, 255, 30),
-            background: Rgba::rgb(50, 51, 61),
-            background_gray: Rgba::rgb(39, 39, 47),
-            surface: Rgba::rgb(55, 55, 64),
-            drawer_background: Rgba::rgb(39, 39, 47),
-            drawer_text: Rgba::rgba(255, 255, 255, 127),
-            drawer_icon: Rgba::rgba(255, 255, 255, 127),
-            appbar_background: Rgba::rgb(39, 39, 47),
-            appbar_text: Rgba::rgba(255, 255, 255, 178),
-            lines_default: Rgba::rgba(255, 255, 255, 30),
-            lines_inputs: Rgba::rgba(255, 255, 255, 76),
-            table_lines: Rgba::rgba(255, 255, 255, 30),
-            table_striped: Rgba::rgba(255, 255, 255, 51),
-            table_hover: Rgba::rgba(255, 255, 255, 10),
-            divider: Rgba::rgba(255, 255, 255, 30),
-            divider_light: Rgba::rgba(255, 255, 255, 15),
-            skeleton: Rgba::rgba(255, 255, 255, 28),
-            gray_default: Rgba::rgb(158, 158, 158),
-            gray_light: Rgba::rgb(189, 189, 189),
-            gray_lighter: Rgba::rgb(224, 224, 224),
-            gray_dark: Rgba::rgb(117, 117, 117),
-            gray_darker: Rgba::rgb(97, 97, 97),
-            overlay_dark: Rgba::rgba(33, 33, 33, 127),
-            overlay_light: Rgba::rgba(255, 255, 255, 127),
+            dark_darken: Rgba::rgb(23, 23, 28), // fixture
+            dark_lighten: Rgba::rgb(56, 56, 67), // fixture
+            text_primary: Rgba::rgba(255, 255, 255, 178), // fixture
+            text_secondary: Rgba::rgba(255, 255, 255, 127), // fixture
+            text_disabled: Rgba::rgba(255, 255, 255, 51), // fixture
+            action_default: Rgba::rgb(173, 173, 177), // fixture
+            action_disabled: Rgba::rgba(255, 255, 255, 66), // fixture
+            action_disabled_background: Rgba::rgba(255, 255, 255, 30), // fixture
+            background: Rgba::rgb(50, 51, 61), // fixture
+            background_gray: Rgba::rgb(39, 39, 47), // fixture
+            surface: Rgba::rgb(55, 55, 64), // fixture
+            drawer_background: Rgba::rgb(39, 39, 47), // fixture
+            drawer_text: Rgba::rgba(255, 255, 255, 127), // fixture
+            drawer_icon: Rgba::rgba(255, 255, 255, 127), // fixture
+            appbar_background: Rgba::rgb(39, 39, 47), // fixture
+            appbar_text: Rgba::rgba(255, 255, 255, 178), // fixture
+            lines_default: Rgba::rgba(255, 255, 255, 30), // fixture
+            lines_inputs: Rgba::rgba(255, 255, 255, 76), // fixture
+            table_lines: Rgba::rgba(255, 255, 255, 30), // fixture
+            table_striped: Rgba::rgba(255, 255, 255, 51), // fixture
+            table_hover: Rgba::rgba(255, 255, 255, 10), // fixture
+            divider: Rgba::rgba(255, 255, 255, 30), // fixture
+            divider_light: Rgba::rgba(255, 255, 255, 15), // fixture
+            skeleton: Rgba::rgba(255, 255, 255, 28), // fixture
+            gray_default: Rgba::rgb(158, 158, 158), // fixture
+            gray_light: Rgba::rgb(189, 189, 189), // fixture
+            gray_lighter: Rgba::rgb(224, 224, 224), // fixture
+            gray_dark: Rgba::rgb(117, 117, 117), // fixture
+            gray_darker: Rgba::rgb(97, 97, 97), // fixture
+            overlay_dark: Rgba::rgba(33, 33, 33, 127), // fixture
+            overlay_light: Rgba::rgba(255, 255, 255, 127), // fixture
         }
     }
 }
