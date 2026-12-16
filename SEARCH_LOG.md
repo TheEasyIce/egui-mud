@@ -26,3 +26,6 @@
 | 2026-12-16 | P1-2 | MudBlazor Size enum fields | https://docs.dndocs.com/MudBlazor/8.13.0/MudBlazor/Size.html | Small=0, Medium=1, Large=2 | — |
 | 2026-12-16 | P1-2 | MudBlazor Typo enum fields | https://mudblazor.com/api/Typo | body1,body2,button,caption,h1-h6,inherit,overline,subtitle1,subtitle2 | — |
 | 2026-12-16 | P1-2 | MudBlazor Color component variants | https://skillsmp.com/... (search snippet) | Default,Primary,Secondary,Tertiary,Success,Warning,Error,Info,Surface,Inherit | verify exact source file in P1-3 if needed |
+| 2026-12-16 | P1-3 | MudBlazor default theme Palette fields | https://mudblazor.com/customization/default-theme | full field list and light/dark defaults (Black, White, Primary, Secondary, Tertiary, Info, Success, Warning, Error, Dark, Text*, Action*, Background, Surface, Divider, Lines*, Table*) | — |
+| 2026-12-16 | P1-3 | MudBlazor Palette class property list | https://mudblazor.com/api/Palette | complete property names including DividerLight, LinesDefault, TableHover | — |
+| 2026-12-16 | P1-3 | MudBlazor MudColor.Algorithms.cs tint/shade step | https://github.com/MudBlazor/MudBlazor/blob/7557b5b7/src/MudBlazor/Utilities/MudColor.Algorithms.cs | GenerateTintShadePalette uses tintStep=0.075, shadeStep=0.075 | — |

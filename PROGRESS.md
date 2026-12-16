@@ -44,3 +44,4 @@ P0 — Pre-flight and workspace skeleton. P0-1 ✅, P0-2 ✅, P0-3a in progress.
 ### Done
 - P1-1: golden fixture `tests/fixtures/mudblazor-css-vars.json` generated and verified.
 - P1-2: `egui-mud-core/src/enums/` with Color, Variant, Size, Severity, Typo; pure-Rust unit tests pass; zero egui dependency.
+- P1-3: `Palette` light/dark with all MudBlazor fields; `derive` darken/lighten using HSL round-trip (0.075 step); golden test against `mudblazor-css-vars.json` passes (within ±1/255).
