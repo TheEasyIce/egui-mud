@@ -9,68 +9,131 @@ use super::derive::{darken, lighten, Rgba};
 /// A full MudBlazor palette. Fields mirror the `Palette` class.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Palette {
+    /// Black colour.
     pub black: Rgba,
+    /// White colour.
     pub white: Rgba,
+    /// Primary colour.
     pub primary: Rgba,
+    /// Text colour used on top of `primary`.
     pub primary_contrast_text: Rgba,
+    /// Darkened `primary`.
     pub primary_darken: Rgba,
+    /// Lightened `primary`.
     pub primary_lighten: Rgba,
+    /// Secondary colour.
     pub secondary: Rgba,
+    /// Text colour used on top of `secondary`.
     pub secondary_contrast_text: Rgba,
+    /// Darkened `secondary`.
     pub secondary_darken: Rgba,
+    /// Lightened `secondary`.
     pub secondary_lighten: Rgba,
+    /// Tertiary colour.
     pub tertiary: Rgba,
+    /// Text colour used on top of `tertiary`.
     pub tertiary_contrast_text: Rgba,
+    /// Darkened `tertiary`.
     pub tertiary_darken: Rgba,
+    /// Lightened `tertiary`.
     pub tertiary_lighten: Rgba,
+    /// Info colour.
     pub info: Rgba,
+    /// Text colour used on top of `info`.
     pub info_contrast_text: Rgba,
+    /// Darkened `info`.
     pub info_darken: Rgba,
+    /// Lightened `info`.
     pub info_lighten: Rgba,
+    /// Success colour.
     pub success: Rgba,
+    /// Text colour used on top of `success`.
     pub success_contrast_text: Rgba,
+    /// Darkened `success`.
     pub success_darken: Rgba,
+    /// Lightened `success`.
     pub success_lighten: Rgba,
+    /// Warning colour.
     pub warning: Rgba,
+    /// Text colour used on top of `warning`.
     pub warning_contrast_text: Rgba,
+    /// Darkened `warning`.
     pub warning_darken: Rgba,
+    /// Lightened `warning`.
     pub warning_lighten: Rgba,
+    /// Error colour.
     pub error: Rgba,
+    /// Text colour used on top of `error`.
     pub error_contrast_text: Rgba,
+    /// Darkened `error`.
     pub error_darken: Rgba,
+    /// Lightened `error`.
     pub error_lighten: Rgba,
+    /// Dark colour.
     pub dark: Rgba,
+    /// Text colour used on top of `dark`.
     pub dark_contrast_text: Rgba,
+    /// Darkened `dark`.
     pub dark_darken: Rgba,
+    /// Lightened `dark`.
     pub dark_lighten: Rgba,
+    /// Text primary colour.
     pub text_primary: Rgba,
+    /// Text secondary colour.
     pub text_secondary: Rgba,
+    /// Text disabled colour.
     pub text_disabled: Rgba,
+    /// Action default colour.
     pub action_default: Rgba,
+    /// Action disabled colour.
     pub action_disabled: Rgba,
+    /// Action disabled background colour.
     pub action_disabled_background: Rgba,
+    /// Background colour.
     pub background: Rgba,
+    /// Background gray colour.
     pub background_gray: Rgba,
+    /// Surface colour.
     pub surface: Rgba,
+    /// Drawer background colour.
     pub drawer_background: Rgba,
+    /// Drawer text colour.
     pub drawer_text: Rgba,
+    /// Drawer icon colour.
     pub drawer_icon: Rgba,
+    /// Appbar background colour.
     pub appbar_background: Rgba,
+    /// Appbar text colour.
     pub appbar_text: Rgba,
+    /// Lines default colour.
     pub lines_default: Rgba,
+    /// Lines inputs colour.
     pub lines_inputs: Rgba,
+    /// Table lines colour.
     pub table_lines: Rgba,
+    /// Table striped colour.
     pub table_striped: Rgba,
+    /// Table hover colour.
     pub table_hover: Rgba,
+    /// Divider colour.
     pub divider: Rgba,
+    /// Divider light colour.
     pub divider_light: Rgba,
+    /// Skeleton colour.
     pub skeleton: Rgba,
+    /// Gray default colour.
     pub gray_default: Rgba,
+    /// Gray light colour.
     pub gray_light: Rgba,
+    /// Gray lighter colour.
     pub gray_lighter: Rgba,
+    /// Gray dark colour.
     pub gray_dark: Rgba,
+    /// Gray darker colour.
     pub gray_darker: Rgba,
+    /// Overlay dark colour.
     pub overlay_dark: Rgba,
+    /// Overlay light colour.
     pub overlay_light: Rgba,
 }
 
@@ -118,8 +181,8 @@ impl Palette {
             error_lighten: lighten(error, 0.075),
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),
-            dark_darken: darken(dark, 0.075),
-            dark_lighten: lighten(dark, 0.075),
+            dark_darken: Rgba::rgb(46, 46, 46), // MudBlazor PaletteLight: #2e2e2e
+            dark_lighten: Rgba::rgb(87, 87, 87), // MudBlazor PaletteLight: #575757
             text_primary: Rgba::rgb(66, 66, 66),
             text_secondary: Rgba::rgba(0, 0, 0, 137),
             text_disabled: Rgba::rgba(0, 0, 0, 96),
@@ -193,8 +256,8 @@ impl Palette {
             error_lighten: lighten(error, 0.075),
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),
-            dark_darken: darken(dark, 0.075),
-            dark_lighten: lighten(dark, 0.075),
+            dark_darken: Rgba::rgb(46, 46, 46), // MudBlazor PaletteDark: #2e2e2e
+            dark_lighten: Rgba::rgb(56, 56, 67), // MudBlazor PaletteDark: #383843
             text_primary: Rgba::rgba(255, 255, 255, 178),
             text_secondary: Rgba::rgba(255, 255, 255, 127),
             text_disabled: Rgba::rgba(255, 255, 255, 51),
