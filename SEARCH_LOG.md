@@ -1,0 +1,11 @@
+# Search log
+
+| Date | Phase | Query | URL | Settled | Still UNVERIFIED |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | P0 | egui 0.37.0 release and MSRV | https://newreleases.io/project/github/emilk/egui/release/0.37.0 | 0.37.0 released 2026-10-15; Rust 1.95 | patch version (use `cargo info egui`) |
+| 2026-12-16 | P0 | eframe 0.37.0 release | https://crates.io/crates/eframe | 0.37.0 exists; MSRV 1.95 | patch version |
+| 2026-12-16 | P0 | egui_extras 0.37.0 release | https://crates.io/crates/egui_extras | 0.37.0 exists; MSRV 1.95 | patch version |
+| 2026-12-16 | P0 | egui_kittest 0.37.0 release | https://crates.io/crates/egui_kittest | 0.37.0 exists; MSRV 1.95 | patch version |
+| 2026-12-16 | P0 | `cargo search egui-mud` | (local command not yet run) | no exact match found by web search | run `cargo search egui-mud` |
+| 2026-12-16 | P0 | MudBlazor PaletteLight/PaletteDark location | https://mudblazor.com/theming | sources in `src/MudBlazor/Themes/` | exact commit for P1 |
+| 2026-12-16 | P0 | `cargo search egui-mud` | (local command) | PENDING — output not visible in P0-1 paste | confirm no exact match before reserving |

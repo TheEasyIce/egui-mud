@@ -1,0 +1,14 @@
+egui-mud
+Copyright (c) 2026 egui-mud contributors
+
+This project is an unofficial port of MudBlazor concepts to the egui ecosystem.
+It is not affiliated with or endorsed by MudBlazor, Microsoft, Google, Fonticons,
+or Simple Icons.
+
+MudBlazor is licensed under the MIT License.
+Material Icons are licensed under Apache-2.0.
+Fluent System Icons are licensed under MIT (to be confirmed at the pinned version).
+Font Awesome Free icons are licensed under CC BY 4.0.
+Simple Icons are licensed under CC0-1.0; the logos are trademarks of their owners.
+
+See the per-crate NOTICE files for full attribution details.

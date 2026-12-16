@@ -1,0 +1,16 @@
+[package]
+name = "egui-mud-macros"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+license = "MIT"
+description = "Placeholder for egui-mud workspace."
+
+[lib]
+proc-macro = true
+
+[lints]
+workspace = true

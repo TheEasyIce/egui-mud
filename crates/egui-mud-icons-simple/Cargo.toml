@@ -1,0 +1,13 @@
+[package]
+name = "egui-mud-icons-simple"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+license = "CC0-1.0"
+description = "Placeholder for egui-mud workspace."
+
+[lints]
+workspace = true

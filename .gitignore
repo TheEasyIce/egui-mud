@@ -1,0 +1,24 @@
+# Build artefacts
+/target
+**/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+
+# Cargo lockfiles: committed (we have binaries with heavy deps)
+
+# Icon generator scratch
+tools/icon-gen/.cache/
+
+# Spike crate from §18 (separate cargo project, not a workspace member)
+/spike/
+
+# Test scratch output from egui_kittest
+**/*.new.png
+**/*.diff.png
+**/snapshots/*.new.png
+
+# Editor state
+.vscode/
+.idea/
+*.swp

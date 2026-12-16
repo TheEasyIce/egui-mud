@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/egui-mud",
+    "crates/egui-mud-core",
+    "crates/egui-mud-icons",
+    "crates/egui-mud-icons-material",
+    "crates/egui-mud-icons-fluent",
+    "crates/egui-mud-icons-fa",
+    "crates/egui-mud-icons-simple",
+    "crates/egui-mud-routing",
+    "crates/egui-mud-macros",
+    "examples/gallery",
+    "tools/icon-gen",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.95"
+repository = "https://github.com/TheEasyIce/egui-mud"
+homepage = "https://github.com/TheEasyIce/egui-mud"
+authors = ["egui-mud contributors"]
+license = "MIT"
+
+[workspace.dependencies]
+egui = "0.37"
+egui_extras = { version = "0.37", default-features = false, features = ["svg"] }
+eframe = "0.37"
+egui_kittest = "0.37"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
