@@ -14,3 +14,6 @@
 | 2026-12-16 | P0-3b | eframe 0.37 App trait ui 签名 | https://docs.rs/eframe/0.37.0/eframe/trait.App.html | `fn ui(&mut self, ui: &mut egui::Ui, frame: &mut Frame)` | — |
 | 2026-12-16 | P0-3b | eframe 0.37 run_native 返回类型 | https://docs.rs/eframe/0.37.0/eframe/fn.run_native.html | `Result`（`eframe::Result`） | — |
 | 2026-12-16 | P0-3b | cargo search 无输出含义 | https://docs.rs/is_crate_name_available | `cargo search` 无结果表示名称可用 | — |
+| 2026-12-16 | P0-3b | eframe 0.37 Cargo.toml egui dependency | https://github.com/tangency-labs/pcbcraft/blob/main/vendor/eframe/Cargo.toml | eframe 0.37.0 depends on egui 0.37.0 | — |
+| 2026-12-16 | P0-3b | eframe re-export egui crate Rust | https://crates.io/crates/eframe | eframe re-exports egui; `eframe::egui` available | — |
+| 2026-12-16 | P0-3b | Rust E0433 unlinked crate egui | https://doc.rust-lang.org/error_codes/E0433.html | crate not declared in Cargo.toml gives E0433 | — |
