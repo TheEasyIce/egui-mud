@@ -137,6 +137,9 @@ pub struct Palette {
     pub overlay_light: Rgba,
 }
 
+// Note: `dark_darken`, `dark_lighten`, `info_darken` (light) and
+// `error_darken` (dark) are hard-coded from MudBlazor's PaletteLight.cs /
+// PaletteDark.cs. They do NOT follow the ColorRgbDarken(0.075) formula.
 impl Palette {
     /// MudBlazor default light palette.
     pub fn light() -> Self {
@@ -165,7 +168,7 @@ impl Palette {
             tertiary_lighten: lighten(tertiary, 0.075),
             info,
             info_contrast_text: Rgba::rgb(255, 255, 255),
-            info_darken: darken(info, 0.075),
+            info_darken: Rgba::rgb(12, 128, 223), // hard-coded from PaletteLight.cs
             info_lighten: lighten(info, 0.075),
             success,
             success_contrast_text: Rgba::rgb(255, 255, 255),
@@ -252,7 +255,7 @@ impl Palette {
             warning_lighten: lighten(warning, 0.075),
             error,
             error_contrast_text: Rgba::rgb(255, 255, 255),
-            error_darken: Rgba::rgb(244, 33, 55), // hard-coded
+            error_darken: Rgba::rgb(244, 47, 70), // hard-coded from PaletteDark.cs (matches fixture)
             error_lighten: Rgba::rgb(249, 121, 137), // hard-coded
             dark,
             dark_contrast_text: Rgba::rgb(255, 255, 255),

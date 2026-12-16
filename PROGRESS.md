@@ -47,3 +47,4 @@ P0 — Pre-flight and workspace skeleton. P0-1 ✅, P0-2 ✅, P0-3a in progress.
 - P1-3: `Palette` light/dark with all MudBlazor fields; `derive` darken/lighten using HSL round-trip (0.075 step); golden test against `mudblazor-css-vars.json` passes (within ±1/255).
 - P1-3 fix: banker's rounding in `derive`, achromatic `round` instead of `ceil`, hard-coded `dark_darken`/`dark_lighten` per MudBlazor, `missing_docs` cleaned up.
 - P1-3 fix 2: hard-coded MudBlazor values for primary/secondary/error darken+lighten and dark_darken (dark palette = #17171c); derive exact-RGB tests removed (known rounding deviation).
+- P1-3 fix 3: hard-coded light info_darken and dark error_darken per MudBlazor defaults.
