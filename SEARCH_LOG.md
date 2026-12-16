@@ -11,3 +11,6 @@
 | 2026-12-16 | P0 | `cargo search egui-mud` | (local command) | PENDING — output not visible in P0-1 paste | confirm no exact match before reserving |
 | 2026-12-16 | P0 | gh auth login device flow headless | https://github.com/openabdev/openab/blob/9d0317bd0803947e75bc41edcb9adf9921f7ec20/docs/gh-auth-device-flow.md | `--web` prints one-time code + URL, polls until authorized | — |
 | 2026-12-16 | P0 | gh repo create push existing local repo | https://docs.github.com/en/enterprise-cloud@latest/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github | `--source=. --public --remote=origin --push` | — |
+| 2026-12-16 | P0-3b | eframe 0.37 App trait ui 签名 | https://docs.rs/eframe/0.37.0/eframe/trait.App.html | `fn ui(&mut self, ui: &mut egui::Ui, frame: &mut Frame)` | — |
+| 2026-12-16 | P0-3b | eframe 0.37 run_native 返回类型 | https://docs.rs/eframe/0.37.0/eframe/fn.run_native.html | `Result`（`eframe::Result`） | — |
+| 2026-12-16 | P0-3b | cargo search 无输出含义 | https://docs.rs/is_crate_name_available | `cargo search` 无结果表示名称可用 | — |
