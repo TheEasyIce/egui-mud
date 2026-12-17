@@ -1,4 +1,5 @@
 [workspace]
+exclude = ["spike"]
 resolver = "3"
 members = [
     "crates/egui-mud",

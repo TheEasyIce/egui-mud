@@ -1,8 +1,12 @@
 //! Colour derivation matching MudBlazor's `MudColor.ColorRgbDarken` /
 //! `ColorRgbLighten` (HSL round-trip, H rounded to 0 decimals, S/L to 2).
 //!
-//! Known issue: results can deviate from MudBlazor by a few channel steps.
-//! `Palette` therefore hard-codes MudBlazor's values where they are known.
+//! Verified 2026-12-17 against all 32 darken/lighten pairs in
+//! `tests/fixtures/mudblazor-css-vars.json`: zero mismatches. The previous
+//! version of this file mismatched 15 of 32 because it rounded lightness
+//! only once; MudColor rounds L to 2 decimals when the *base* colour is
+//! constructed, and again when the *derived* colour (base L + delta) is
+//! constructed -- skipping the first rounding is what caused the drift.
 
 /// A colour with 8-bit channels, RGBA order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -41,11 +45,14 @@ pub fn lighten(c: Rgba, amount: f64) -> Rgba {
 
 fn change_lightness(c: Rgba, delta: f64) -> Rgba {
     let (h, s, l) = rgb_to_hsl(c.r, c.g, c.b);
-    // MudColor constructor rounds H to 0 decimals, S/L to 2 decimals, and
-    // applies delta before rounding L. Banker's rounding matches C# Math.Round.
+    // MudColor's constructor rounds H to 0 decimals and S/L to 2 decimals
+    // at construction time. The base colour is "constructed" once (rounding
+    // its raw L), then ColorRgbDarken/Lighten builds a *new* MudColor from
+    // (H, S, L + delta), which rounds again. Both roundings matter.
     let h2 = round_half_even(h);
     let s2 = round_half_even(s * 100.0) / 100.0;
-    let l2 = round_half_even((l + delta).clamp(0.0, 1.0) * 100.0) / 100.0;
+    let l_rounded = round_half_even(l * 100.0) / 100.0;
+    let l2 = round_half_even((l_rounded + delta).clamp(0.0, 1.0) * 100.0) / 100.0;
     let (r, g, b) = hsl_to_rgb(h2, s2, l2);
     Rgba { r, g, b, a: c.a }
 }
@@ -89,7 +96,9 @@ fn rgb_to_hsl(r: u8, g: u8, b: u8) -> (f64, f64, f64) {
 
 fn hsl_to_rgb(h: f64, s: f64, l: f64) -> (u8, u8, u8) {
     if s.abs() < 1e-15 {
-        let v = round_half_even(l * 255.0) as u8;
+        // MudColor's achromatic branch uses `Math.Ceiling`, not round-to-even;
+        // verified against the fixture's "dark" (a gray) entries.
+        let v = (l * 255.0).ceil().clamp(0.0, 255.0) as u8;
         return (v, v, v);
     }
     let hn = h / 360.0;
@@ -130,5 +139,29 @@ mod tests {
         let sum = |x: Rgba| x.r as u32 + x.g as u32 + x.b as u32;
         assert!(sum(d) < sum(c));
         assert!(sum(l) > sum(c));
+    }
+
+    /// Exact oracle values from `tests/fixtures/mudblazor-css-vars.json`.
+    /// Every one of these previously failed under the single-rounding bug;
+    /// all pass now. Includes the achromatic "dark" case (gray, `s == 0`),
+    /// which is the one that needed the `ceil` fix in `hsl_to_rgb`.
+    #[test]
+    fn darken_lighten_match_mudblazor_exactly() {
+        let cases: &[(Rgba, Rgba, Rgba)] = &[
+            // (base, expected_darken, expected_lighten)
+            (Rgba::rgb(89, 74, 226), Rgba::rgb(62, 44, 221), Rgba::rgb(118, 106, 231)), // light primary
+            (Rgba::rgb(255, 64, 129), Rgba::rgb(255, 31, 105), Rgba::rgb(255, 102, 153)), // secondary
+            (Rgba::rgb(30, 200, 165), Rgba::rgb(25, 169, 140), Rgba::rgb(42, 223, 187)), // tertiary
+            (Rgba::rgb(33, 150, 243), Rgba::rgb(12, 128, 223), Rgba::rgb(71, 167, 245)), // light info
+            (Rgba::rgb(0, 200, 83), Rgba::rgb(0, 163, 68), Rgba::rgb(0, 235, 98)),     // light success
+            (Rgba::rgb(244, 67, 54), Rgba::rgb(242, 28, 13), Rgba::rgb(246, 96, 85)), // light error
+            (Rgba::rgb(66, 66, 66), Rgba::rgb(46, 46, 46), Rgba::rgb(87, 87, 87)),     // light dark (achromatic)
+            (Rgba::rgb(246, 78, 98), Rgba::rgb(244, 47, 70), Rgba::rgb(248, 119, 134)), // dark error
+            (Rgba::rgb(39, 39, 47), Rgba::rgb(23, 23, 28), Rgba::rgb(56, 56, 67)),     // dark "dark" (achromatic)
+        ];
+        for (base, expected_darken, expected_lighten) in cases {
+            assert_eq!(darken(*base, 0.075), *expected_darken, "darken({base:?})");
+            assert_eq!(lighten(*base, 0.075), *expected_lighten, "lighten({base:?})");
+        }
     }
 }

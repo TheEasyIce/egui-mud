@@ -23,5 +23,5 @@ and snapshot tests might.
 
 ## Verified API signatures
 
-See `docs/verified-apis.md` for `[VERIFY]` items from the blueprint that have been
-confirmed against a real compiler, with the exact signature found.
+See `SEARCH_LOG.md` for `[VERIFY]` items from the blueprint that have been
+confirmed, with sources and settled values.
