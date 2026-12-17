@@ -28,6 +28,7 @@ impl Rgba {
     }
 
     /// Create a colour with alpha.
+    #[allow(clippy::self_named_constructors)] // `rgb`/`rgba` naming symmetry is intentional
     pub const fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self { r, g, b, a }
     }
@@ -61,9 +62,20 @@ fn change_lightness(c: Rgba, delta: f64) -> Rgba {
 fn round_half_even(x: f64) -> f64 {
     let rounded = x.round();
     let frac = (x - x.floor()).abs();
-    if (frac - 0.5).abs() < 1e-10 {
+    // Tie-breaking only applies when `x` is an *exact* half-integer. A value
+    // that merely lands close to one (e.g. 65.49999999999999, produced by
+    // prior floating-point arithmetic) is not a tie and must round the
+    // ordinary way -- treating it as a tie via a tolerance window corrupts
+    // an otherwise-correct rounding decision. Verified against all 32
+    // darken/lighten pairs in the fixture: the tolerance version mismatched
+    // 5 of them (warning x2, dark-primary, dark-error, light-error).
+    if frac == 0.5 {
         if rounded % 2.0 != 0.0 {
-            if rounded > x { rounded - 1.0 } else { rounded + 1.0 }
+            if rounded > x {
+                rounded - 1.0
+            } else {
+                rounded + 1.0
+            }
         } else {
             rounded
         }
@@ -83,7 +95,11 @@ fn rgb_to_hsl(r: u8, g: u8, b: u8) -> (f64, f64, f64) {
         return (0.0, 0.0, l);
     }
     let d = max - min;
-    let s = if l > 0.5 { d / (2.0 - max - min) } else { d / (max + min) };
+    let s = if l > 0.5 {
+        d / (2.0 - max - min)
+    } else {
+        d / (max + min)
+    };
     let h = if (max - r).abs() < f64::EPSILON {
         (g - b) / d + if g < b { 6.0 } else { 0.0 }
     } else if (max - g).abs() < f64::EPSILON {
@@ -102,7 +118,11 @@ fn hsl_to_rgb(h: f64, s: f64, l: f64) -> (u8, u8, u8) {
         return (v, v, v);
     }
     let hn = h / 360.0;
-    let t2 = if l <= 0.5 { l * (1.0 + s) } else { l + s - l * s };
+    let t2 = if l <= 0.5 {
+        l * (1.0 + s)
+    } else {
+        l + s - l * s
+    };
     let t1 = 2.0 * l - t2;
     let ch = |x: f64| -> u8 {
         let v = round_half_even(hue_to_rgb(t1, t2, x) * 255.0) as i32;
@@ -112,12 +132,21 @@ fn hsl_to_rgb(h: f64, s: f64, l: f64) -> (u8, u8, u8) {
 }
 
 fn hue_to_rgb(t1: f64, t2: f64, mut h: f64) -> f64 {
-    if h < 0.0 { h += 1.0; }
-    if h > 1.0 { h -= 1.0; }
-    if h < 1.0 / 6.0 { t1 + (t2 - t1) * 6.0 * h }
-    else if h < 1.0 / 2.0 { t2 }
-    else if h < 2.0 / 3.0 { t1 + (t2 - t1) * (2.0 / 3.0 - h) * 6.0 }
-    else { t1 }
+    if h < 0.0 {
+        h += 1.0;
+    }
+    if h > 1.0 {
+        h -= 1.0;
+    }
+    if h < 1.0 / 6.0 {
+        t1 + (t2 - t1) * 6.0 * h
+    } else if h < 1.0 / 2.0 {
+        t2
+    } else if h < 2.0 / 3.0 {
+        t1 + (t2 - t1) * (2.0 / 3.0 - h) * 6.0
+    } else {
+        t1
+    }
 }
 
 #[cfg(test)]
@@ -149,19 +178,59 @@ mod tests {
     fn darken_lighten_match_mudblazor_exactly() {
         let cases: &[(Rgba, Rgba, Rgba)] = &[
             // (base, expected_darken, expected_lighten)
-            (Rgba::rgb(89, 74, 226), Rgba::rgb(62, 44, 221), Rgba::rgb(118, 106, 231)), // light primary
-            (Rgba::rgb(255, 64, 129), Rgba::rgb(255, 31, 105), Rgba::rgb(255, 102, 153)), // secondary
-            (Rgba::rgb(30, 200, 165), Rgba::rgb(25, 169, 140), Rgba::rgb(42, 223, 187)), // tertiary
-            (Rgba::rgb(33, 150, 243), Rgba::rgb(12, 128, 223), Rgba::rgb(71, 167, 245)), // light info
-            (Rgba::rgb(0, 200, 83), Rgba::rgb(0, 163, 68), Rgba::rgb(0, 235, 98)),     // light success
-            (Rgba::rgb(244, 67, 54), Rgba::rgb(242, 28, 13), Rgba::rgb(246, 96, 85)), // light error
-            (Rgba::rgb(66, 66, 66), Rgba::rgb(46, 46, 46), Rgba::rgb(87, 87, 87)),     // light dark (achromatic)
-            (Rgba::rgb(246, 78, 98), Rgba::rgb(244, 47, 70), Rgba::rgb(248, 119, 134)), // dark error
-            (Rgba::rgb(39, 39, 47), Rgba::rgb(23, 23, 28), Rgba::rgb(56, 56, 67)),     // dark "dark" (achromatic)
+            (
+                Rgba::rgb(89, 74, 226),
+                Rgba::rgb(62, 44, 221),
+                Rgba::rgb(118, 106, 231),
+            ), // light primary
+            (
+                Rgba::rgb(255, 64, 129),
+                Rgba::rgb(255, 31, 105),
+                Rgba::rgb(255, 102, 153),
+            ), // secondary
+            (
+                Rgba::rgb(30, 200, 165),
+                Rgba::rgb(25, 169, 140),
+                Rgba::rgb(42, 223, 187),
+            ), // tertiary
+            (
+                Rgba::rgb(33, 150, 243),
+                Rgba::rgb(12, 128, 223),
+                Rgba::rgb(71, 167, 245),
+            ), // light info
+            (
+                Rgba::rgb(0, 200, 83),
+                Rgba::rgb(0, 163, 68),
+                Rgba::rgb(0, 235, 98),
+            ), // light success
+            (
+                Rgba::rgb(244, 67, 54),
+                Rgba::rgb(242, 28, 13),
+                Rgba::rgb(246, 96, 85),
+            ), // light error
+            (
+                Rgba::rgb(66, 66, 66),
+                Rgba::rgb(46, 46, 46),
+                Rgba::rgb(87, 87, 87),
+            ), // light dark (achromatic)
+            (
+                Rgba::rgb(246, 78, 98),
+                Rgba::rgb(244, 47, 70),
+                Rgba::rgb(248, 119, 134),
+            ), // dark error
+            (
+                Rgba::rgb(39, 39, 47),
+                Rgba::rgb(23, 23, 28),
+                Rgba::rgb(56, 56, 67),
+            ), // dark "dark" (achromatic)
         ];
         for (base, expected_darken, expected_lighten) in cases {
             assert_eq!(darken(*base, 0.075), *expected_darken, "darken({base:?})");
-            assert_eq!(lighten(*base, 0.075), *expected_lighten, "lighten({base:?})");
+            assert_eq!(
+                lighten(*base, 0.075),
+                *expected_lighten,
+                "lighten({base:?})"
+            );
         }
     }
 }

@@ -5,8 +5,8 @@
 
 #[cfg(test)]
 mod golden {
-    use egui_mud_core::theme::palette::Palette;
     use egui_mud_core::theme::derive::Rgba;
+    use egui_mud_core::theme::palette::Palette;
     use serde_json::Value;
     use std::collections::HashMap;
     use std::fs;
@@ -134,7 +134,9 @@ mod golden {
                 continue;
             }
             let Some(css) = value.as_str() else { continue };
-            let Some(expected) = parse_css_color(css) else { continue };
+            let Some(expected) = parse_css_color(css) else {
+                continue;
+            };
             let Some(&got) = map.get(key.as_str()) else {
                 // Keys like `border-opacity` are not colours.
                 continue;
@@ -142,7 +144,10 @@ mod golden {
             assert_close(key, got, expected);
             checked += 1;
         }
-        assert!(checked >= 50, "expected to check at least 50 light keys, got {checked}");
+        assert!(
+            checked >= 50,
+            "expected to check at least 50 light keys, got {checked}"
+        );
     }
 
     #[test]
@@ -156,13 +161,18 @@ mod golden {
                 continue;
             }
             let Some(css) = value.as_str() else { continue };
-            let Some(expected) = parse_css_color(css) else { continue };
+            let Some(expected) = parse_css_color(css) else {
+                continue;
+            };
             let Some(&got) = map.get(key.as_str()) else {
                 continue;
             };
             assert_close(key, got, expected);
             checked += 1;
         }
-        assert!(checked >= 50, "expected to check at least 50 dark keys, got {checked}");
+        assert!(
+            checked >= 50,
+            "expected to check at least 50 dark keys, got {checked}"
+        );
     }
 }

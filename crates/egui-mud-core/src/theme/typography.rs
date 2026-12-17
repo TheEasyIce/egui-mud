@@ -77,20 +77,90 @@ impl Default for Typography {
     /// MudBlazor default typography (Material Design type scale).
     fn default() -> Self {
         Self {
-            default:    TextStyle { font_size: 14.0, font_weight: 400, letter_spacing:  0.50, line_height: 1.43 },
-            h1:         TextStyle { font_size: 96.0, font_weight: 300, letter_spacing: -1.50, line_height: 1.167 },
-            h2:         TextStyle { font_size: 60.0, font_weight: 300, letter_spacing: -0.50, line_height: 1.20 },
-            h3:         TextStyle { font_size: 48.0, font_weight: 400, letter_spacing:  0.00, line_height: 1.167 },
-            h4:         TextStyle { font_size: 34.0, font_weight: 400, letter_spacing:  0.25, line_height: 1.235 },
-            h5:         TextStyle { font_size: 24.0, font_weight: 400, letter_spacing:  0.00, line_height: 1.334 },
-            h6:         TextStyle { font_size: 20.0, font_weight: 500, letter_spacing:  0.15, line_height: 1.60 },
-            subtitle1:  TextStyle { font_size: 16.0, font_weight: 400, letter_spacing:  0.15, line_height: 1.75 },
-            subtitle2:  TextStyle { font_size: 14.0, font_weight: 500, letter_spacing:  0.10, line_height: 1.57 },
-            body1:      TextStyle { font_size: 16.0, font_weight: 400, letter_spacing:  0.50, line_height: 1.50 },
-            body2:      TextStyle { font_size: 14.0, font_weight: 400, letter_spacing:  0.25, line_height: 1.43 },
-            button:     TextStyle { font_size: 14.0, font_weight: 500, letter_spacing:  0.40, line_height: 1.75 },
-            caption:    TextStyle { font_size: 12.0, font_weight: 400, letter_spacing:  0.40, line_height: 1.66 },
-            overline:   TextStyle { font_size: 12.0, font_weight: 400, letter_spacing:  1.00, line_height: 2.66 },
+            default: TextStyle {
+                font_size: 14.0,
+                font_weight: 400,
+                letter_spacing: 0.50,
+                line_height: 1.43,
+            },
+            h1: TextStyle {
+                font_size: 96.0,
+                font_weight: 300,
+                letter_spacing: -1.50,
+                line_height: 1.167,
+            },
+            h2: TextStyle {
+                font_size: 60.0,
+                font_weight: 300,
+                letter_spacing: -0.50,
+                line_height: 1.20,
+            },
+            h3: TextStyle {
+                font_size: 48.0,
+                font_weight: 400,
+                letter_spacing: 0.00,
+                line_height: 1.167,
+            },
+            h4: TextStyle {
+                font_size: 34.0,
+                font_weight: 400,
+                letter_spacing: 0.25,
+                line_height: 1.235,
+            },
+            h5: TextStyle {
+                font_size: 24.0,
+                font_weight: 400,
+                letter_spacing: 0.00,
+                line_height: 1.334,
+            },
+            h6: TextStyle {
+                font_size: 20.0,
+                font_weight: 500,
+                letter_spacing: 0.15,
+                line_height: 1.60,
+            },
+            subtitle1: TextStyle {
+                font_size: 16.0,
+                font_weight: 400,
+                letter_spacing: 0.15,
+                line_height: 1.75,
+            },
+            subtitle2: TextStyle {
+                font_size: 14.0,
+                font_weight: 500,
+                letter_spacing: 0.10,
+                line_height: 1.57,
+            },
+            body1: TextStyle {
+                font_size: 16.0,
+                font_weight: 400,
+                letter_spacing: 0.50,
+                line_height: 1.50,
+            },
+            body2: TextStyle {
+                font_size: 14.0,
+                font_weight: 400,
+                letter_spacing: 0.25,
+                line_height: 1.43,
+            },
+            button: TextStyle {
+                font_size: 14.0,
+                font_weight: 500,
+                letter_spacing: 0.40,
+                line_height: 1.75,
+            },
+            caption: TextStyle {
+                font_size: 12.0,
+                font_weight: 400,
+                letter_spacing: 0.40,
+                line_height: 1.66,
+            },
+            overline: TextStyle {
+                font_size: 12.0,
+                font_weight: 400,
+                letter_spacing: 1.00,
+                line_height: 2.66,
+            },
         }
     }
 }
