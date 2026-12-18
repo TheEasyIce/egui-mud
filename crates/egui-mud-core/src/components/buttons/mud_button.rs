@@ -2,9 +2,9 @@
 //!
 //! This first cut uses egui's default widget chrome (fill/stroke/rounding
 //! come straight from the ambient `Visuals`, the same source `egui::Button`
-//! itself uses). MudBlazor-specific variant/colour styling (`Variant::Filled`
-//! + `Color::Primary`, etc.) lands once the theme bridges to egui's
-//! `Visuals` (P3).
+//! itself uses). MudBlazor-specific variant/colour styling (e.g.
+//! `Variant::Filled`, `Color::Primary`) lands once the theme bridges to
+//! egui's `Visuals` (P3).
 //!
 //! `content` accepts text or a closure (see `IntoContent`). `.show()` always
 //! returns a real, click-sensed `Response` -- a closure's own return value
