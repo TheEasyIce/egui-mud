@@ -12,5 +12,8 @@ description = "Placeholder for egui-mud workspace."
 [lints]
 workspace = true
 
+[dependencies]
+egui = { workspace = true }
+
 [dev-dependencies]
 serde_json = "1"

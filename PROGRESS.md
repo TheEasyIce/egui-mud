@@ -50,3 +50,35 @@ P0 — Pre-flight and workspace skeleton. P0-1 ✅, P0-2 ✅, P0-3a in progress.
 - P1-3 fix 3: hard-coded light info_darken and dark error_darken per MudBlazor defaults.
 - P1-3 fix 4: default palette values generated from fixture via tools/generate_palette_rs.py --write; derive() reserved for custom palettes.
 - P1-4: `MudTheme` with `palette_light`, `palette_dark`, `typography`, `layout_properties`, `shadows`, `z_index`; all sub-types implemented as pure-Rust structs; 29 unit tests + 2 golden tests passing.
+
+## Platform roadmap (tracked, not started)
+
+Desktop (native, 3 OSes) and browser (wasm, compile-check only) are the only
+platforms actually covered right now. These are deliberately deferred, not
+forgotten:
+
+- **Browser smoke test**: `wasm` CI job currently only compile-checks
+  `egui-mud` for `wasm32-unknown-unknown`. Extend to a real headless-browser
+  run (e.g. `wasm-pack test --headless --chrome`) once `examples/gallery`
+  has actual eframe content to load -- doing it against today's empty
+  placeholder binary would test nothing real. Trigger: whenever gallery
+  stops being a placeholder (likely around P3, the bridge phase).
+- **Android**: real, first-class eframe support exists
+  (`android-game-activity` / `android-native-activity` feature flags). CI
+  needs its own phase: Android NDK, `aarch64-linux-android` cross-compile,
+  APK packaging (`cargo-apk` or similar), ideally an emulator run via
+  `reactivecircus/android-emulator-runner`. Not a quick CI-matrix add.
+- **iOS**: supported at the winit/eframe level (no dedicated `ios` feature
+  flag the way Android has one; rides on winit's iOS backend). GitHub's
+  `macos-latest` runners carry Xcode + iOS SDK, so cross-compiling is
+  feasible, but a real UI smoke test needs simulator + signing setup. Own
+  phase, after Android.
+- **TV**: no established egui/eframe path found as of 2026-12-17. Needs the
+  person to clarify which they mean -- Android TV (rides on Android work
+  above, but remote-control input model needs real UI rework, not just a
+  build target), Apple tvOS (no egui ecosystem presence found), or just the
+  wasm build in a smart TV's built-in browser (plausible on some TVs,
+  depends entirely on how modern their browser engine is).
+
+None of this blocks core component work. Revisit once the component library
+itself has more substance.
