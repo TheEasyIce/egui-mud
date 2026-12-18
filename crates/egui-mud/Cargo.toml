@@ -7,7 +7,15 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 license = "MIT"
-description = "Placeholder for egui-mud workspace."
+description = "The egui-mud facade: re-exports egui and ported MudBlazor components."
+
+[dependencies]
+egui = { workspace = true }
+egui-mud-core = { workspace = true, optional = true }
+
+[features]
+default = ["components"]
+components = ["dep:egui-mud-core"]
 
 [lints]
 workspace = true

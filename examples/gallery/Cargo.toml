@@ -3,12 +3,13 @@ name = "gallery"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-repository.workspace = true
-homepage.workspace = true
-authors.workspace = true
-license = "MIT"
-description = "Placeholder for egui-mud workspace."
 publish = false
+description = "Example eframe app: one page per component + icon browser (also the wasm demo)."
+
+[dependencies]
+egui = { workspace = true }
+eframe = { workspace = true }
+egui-mud = { path = "../../crates/egui-mud" }
 
 [lints]
 workspace = true
